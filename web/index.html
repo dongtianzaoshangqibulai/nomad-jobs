@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>游民岗 · 远程 / 数字游民岗位聚合</title>
+  <meta name="description" content="聚合 Remotive、Remote OK、Himalayas、Working Nomads、Jobicy 与电鸭社区的公开远程岗位，中文分类、跨站去重、一键跳转原站申请。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c8492a'/%3E%3Ccircle cx='22' cy='10' r='3.2' fill='%23ffe2b8'/%3E%3Cpath d='M4 24c4-8 8-12 12-12s7 4 12 12' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M9 24c2.5-4.5 4.8-6.5 7-6.5s4 2 6.5 6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#jobList">跳到岗位列表</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="游民岗 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="34" height="34" role="img">
+            <rect width="32" height="32" rx="9" fill="currentColor"/>
+            <circle cx="22.5" cy="9.5" r="3.1" fill="#ffe2b8"/>
+            <path d="M5 23c4-7.5 8-11 11.5-11S23 15.5 27 23" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M10 23c2.2-4 4.3-6 6.5-6s4.3 2 6.5 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">游民岗</span>
+          <span class="brand-sub">远程 / 数字游民岗位聚合</span>
+        </span>
+      </a>
+      <div class="header-stats" id="headerStats" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="hero-eyebrow">REMOTE JOBS · 中文聚合</p>
+      <h1>找一份可以<em>带着走</em>的远程工作</h1>
+      <p class="hero-sub">聚合 Remotive、Remote OK、Himalayas、Working Nomads、Jobicy 与电鸭社区的公开岗位，统一中文分类、跨站去重；看中后一键跳转到原站查看详情并申请。</p>
+
+      <form class="search" id="searchForm" role="search" autocomplete="off">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        </span>
+        <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search"
+               placeholder="搜索职位、公司、技能，如：Python、设计、AI、客服、运营"
+               aria-label="搜索岗位">
+        <button type="button" id="clearQ" class="clear-btn" aria-label="清空搜索" hidden>×</button>
+        <kbd class="search-kbd" title="按 / 快速搜索">/</kbd>
+      </form>
+
+      <div class="quick-tags" id="quickTags" aria-label="热门搜索"></div>
+    </section>
+
+    <section class="filters" aria-label="筛选岗位">
+      <div class="filter-row">
+        <span class="filter-label">类别</span>
+        <div class="chips" id="catChips" role="group" aria-label="按类别筛选"></div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">地区</span>
+        <div class="chips" id="regionChips" role="group" aria-label="按地区筛选"></div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">来源</span>
+        <div class="chips" id="sourceChips" role="group" aria-label="按来源筛选"></div>
+      </div>
+      <div class="filter-row filter-row-split">
+        <div class="filter-row-inner">
+          <span class="filter-label">时间</span>
+          <div class="chips" id="timeChips" role="group" aria-label="按发布时间筛选"></div>
+        </div>
+        <label class="toggle" for="salaryOnly">
+          <input type="checkbox" id="salaryOnly">
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span>只看有薪资</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="results-bar" aria-label="结果概览">
+      <div class="result-info">
+        <strong id="resultCount" aria-live="polite">正在加载岗位…</strong>
+        <span id="filterSummary" class="filter-summary"></span>
+      </div>
+      <div class="sort-wrap">
+        <label for="sort">排序</label>
+        <select id="sort">
+          <option value="new">最新发布</option>
+          <option value="old">最早发布</option>
+          <option value="salary" title="按公开薪资上限折算为美元年薪估算，仅作排序参考">薪资优先（估算）</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="jobList" class="job-list" aria-live="polite" aria-busy="true"></section>
+
+    <div id="empty" class="empty" hidden>
+      <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+        <circle cx="28" cy="28" r="17"/><path d="m41 41 13 13"/><path d="M21 28h14M28 21v14" opacity=".45"/>
+      </svg>
+      <h3>没有找到匹配的岗位</h3>
+      <p>换一个关键词，或者减少筛选条件再试试。</p>
+      <button type="button" class="btn ghost" id="resetFilters">清空全部筛选</button>
+    </div>
+
+    <div class="load-more-wrap">
+      <button type="button" id="loadMore" class="btn more" hidden>加载更多岗位</button>
+      <p id="listEnd" class="list-end" hidden>已经到底啦 · 去原站看看更多机会吧</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <section class="footer-section">
+        <div class="footer-head">
+          <h2>数据来源与更新</h2>
+          <p class="updated-at">最近更新时间：<strong id="updatedAt">—</strong><span id="updatedNote"></span></p>
+        </div>
+        <ul class="source-list" id="sourceList"></ul>
+      </section>
+
+      <section class="footer-section compliance">
+        <h2>合规与使用说明</h2>
+        <ul class="compliance-list">
+          <li>只聚合各来源<strong>公开 API / 官方 RSS</strong> 返回的岗位标题、摘要与原文链接；不抓取需要登录或人机验证的页面，不绕过任何反爬机制。</li>
+          <li>卡片上的链接均为<strong>可跟随外链</strong>（不加 nofollow），点击直接跳转原站查看完整描述并申请，以满足来源站的署名与回链要求。</li>
+          <li>岗位内容、薪资、时效与地区限制<strong>以原站为准</strong>；薪资按来源原始标注展示，「薪资优先」排序为折算估算，仅作参考。</li>
+          <li>跨来源的同一岗位按「公司 + 职位」规范化后合并，并在卡片底部标注「同岗另见」；同一来源重复发布也会合并。</li>
+          <li>各来源的 robots.txt 与条款核查、未收录原因见上方来源列表；本站无账号体系、不存简历、不代投递、无第三方追踪脚本。</li>
+        </ul>
+      </section>
+
+      <div class="footer-bottom">
+        <span>游民岗 · 个人可长期低成本维护的远程岗位聚合站</span>
+        <span>纯静态页面 + 定时抓取，数据每天自动更新</span>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">本站需要启用 JavaScript 才能筛选和展示岗位数据。</div>
+  </noscript>
+  <script src="assets/app.js"></script>
+</body>
+</html>
