@@ -1,0 +1,15 @@
+# 运行时生成
+data/*.db
+data/*.db-*
+data/*.log
+data/*.log.1
+data/.fetch.lock
+__pycache__/
+*.pyc
+
+# 本地临时文件
+*.tmp
+.DS_Store
+
+# 静态数据集由抓取/构建生成（Actions 中现场生成后发布）
+web/data/jobs.json
