@@ -13,19 +13,19 @@
 - **仓库**：https://github.com/dongtianzaoshangqibulai/nomad-jobs
 - **自动更新**：GitHub Actions 每天 08:00 / 20:00（北京时间）自动抓取并发布；也可以在仓库 Actions 页手动运行「抓取并部署到 GitHub Pages」。
 
-## 当前收录（2026-12-29 首次抓取）
+## 当前收录（截至 2026-12-29 20:10 抓取；定时抓取会继续累积，以站点页脚为准）
 
 | 来源 | 方式 | 收录 | 说明 |
 |---|---|---|---|
 | Remotive | 官方公开 API `/api/remote-jobs` | 10 | 接口目前只返回 10 条；按条款注明来源并回链 |
-| Remote OK | 官方公开 JSON API `/api` | 100 | 按条款使用可跟随链接（不加 nofollow）并署名 |
-| Himalayas | 公开岗位 API `/jobs/api`（游标分页） | 197 | 默认每轮最多抓 10 页（200 条）；整页无新岗位会提前停止 |
+| Remote OK | 官方公开 JSON API `/api` | 101 | 按条款使用可跟随链接（不加 nofollow）并署名；接口每次返回最新 100 条，历史入库的岗位在 60 天内继续展示 |
+| Himalayas | 公开岗位 API `/jobs/api`（游标分页） | 366 | 每轮最多抓 10 页（200 条）；整页无新岗位会提前停止，多轮抓取逐步累积 |
 | Working Nomads | 公开 JSON 接口 `/api/exposed_jobs/` | 33（另有 1 条同岗来源） | |
-| Jobicy | 公开 API v2 `/api/v2/remote-jobs?count=50` | 49 | 按官方要求署名并跳转原站 |
-| 电鸭社区 | 官方 RSS `/feed/latest.xml` | 3（当日） | RSS 最新 25 条社区帖，按招聘/接单/合作信号筛选并过滤广告与求助帖 |
+| Jobicy | 公开 API v2 `/api/v2/remote-jobs?count=50` | 99 | 每轮 50 条，多轮累积；按官方要求署名并跳转原站 |
+| 电鸭社区 | 官方 RSS `/feed/latest.xml` | 4 | RSS 最新 25 条社区帖，按招聘/接单/合作信号筛选并过滤广告与求助帖 |
 | We Work Remotely | — | 未收录 | 站点启用 Cloudflare 人机验证（RSS 与 robots.txt 均返回 403 验证页），按合规原则不绕过 |
 
-首次抓取共 397 条候选 → 去重合并 5 条 → 导出 **392 个岗位**（其中 163 个带来源标注薪资）。
+共 621 条候选 → 去重合并 8 条 → 导出 **613 个岗位**（其中 296 个带来源标注薪资）。
 
 每个来源的 robots.txt / 条款核查记录见 [`docs/SOURCES.md`](docs/SOURCES.md)；界面实拍保存在本机 `docs/screenshots/` 目录。
 
