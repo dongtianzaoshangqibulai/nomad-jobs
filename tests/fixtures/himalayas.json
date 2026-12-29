@@ -1,0 +1,135 @@
+{
+ "jobs": [
+  {
+   "title": "Regional Vice President (RVP) of Sales - US",
+   "excerpt": "😎 Our Culture Quantum Metric's number one objective is happy people, diverse and inclusive culture.",
+   "companyName": "Quantum Metric",
+   "companySlug": "quantum-metric",
+   "companyLogo": "https://cdn-images.himalayas.app/7brpf4y4cayzpjx0dblzufho77pd",
+   "employmentType": "Full Time",
+   "minSalary": 190000,
+   "maxSalary": 210000,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Executive"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [
+    "United States"
+   ],
+   "timezoneRestrictions": [
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    14
+   ],
+   "categories": [
+    "Regional-Vice-President-Of-Sales",
+    "Vice-President-Of-Sales",
+    "Enterprise-Sales-Director",
+    "Sales-Leader"
+   ],
+   "parentCategories": [
+    "Sales"
+   ],
+   "description": "<h3>😎 Our Culture</h3><p><a href=\"https://himalayas.app/companies/quantum-metric\">Quantum Metric</a>'s number one objective is happy people, diverse and inclusive culture. We’re passionate about empowering our people to become the best version of themselves, offering coaching and training programs designed to accelerate their career in whatever direction they choose.</p><p>As a remote-first compan",
+   "pubDate": 1798527884,
+   "expiryDate": 1803711884,
+   "applicationLink": "https://himalayas.app/companies/quantum-metric/jobs/regional-vice-president-rvp-of-sales-us?utm_source=api",
+   "guid": "https://himalayas.app/companies/quantum-metric/jobs/regional-vice-president-rvp-of-sales-us"
+  },
+  {
+   "title": "Head of Sales (m/f/d) - Remote, Europe",
+   "excerpt": "Your mission You will lead sales at DRIMCO: set the go-to-market strategy, win new enterprise customers for DRIM and build the sales engine that lets us grow faster.",
+   "companyName": "DRIMCO GmbH",
+   "companySlug": "drimco-gmbh",
+   "companyLogo": "https://cdn-images.himalayas.app/tsym9l2w664sgvb2tizssid7iffp",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Director"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Albania",
+    "Andorra",
+    "Austria",
+    "Belarus",
+    "Belgium",
+    "Bosnia and Herzegovina",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czechia",
+    "Denmark",
+    "Estonia",
+    "Faroe Islands",
+    "Finland",
+    "France",
+    "Germany",
+    "Gibraltar",
+    "Greece",
+    "Guernsey",
+    "Holy See (Vatican City State)",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Isle of Man",
+    "Italy",
+    "Jersey",
+    "Kosovo",
+    "Latvia",
+    "Liechtenstein",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Moldova",
+    "Monaco",
+    "Montenegro",
+    "Netherlands",
+    "North Macedonia",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "San Marino",
+    "Serbia",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Svalbard and Jan Mayen",
+    "Sweden",
+    "Switzerland",
+    "Ukraine",
+    "United Kingdom",
+    "Åland Islands"
+   ],
+   "timezoneRestrictions": [
+    -1,
+    0,
+    1,
+    2,
+    3
+   ],
+   "categories": [
+    "Sales-Director",
+    "Head-of-Sales",
+    "Enterprise-Sales-Director",
+    "B2B-Sales-Manager"
+   ],
+   "parentCategories": [
+    "Sales"
+   ],
+   "description": "<h3>Your mission</h3><p>You will lead sales at DRIMCO: set the go-to-market strategy, win new enterprise customers for DRIM and build the sales engine that lets us grow faster. This is a senior and very hands-on role with a worldwide sales territory. You open doors, demonstrate the product, guide senior stakeholders to a decision and close deals yourself. You also use the latest sales technology a",
+   "pubDate": 1798527668,
+   "expiryDate": 1803711667,
+   "applicationLink": "https://himalayas.app/companies/drimco-gmbh/jobs/head-of-sales-m-f-d-remote-europe?utm_source=api",
+   "guid": "https://himalayas.app/companies/drimco-gmbh/jobs/head-of-sales-m-f-d-remote-europe"
+  }
+ ]
+}
